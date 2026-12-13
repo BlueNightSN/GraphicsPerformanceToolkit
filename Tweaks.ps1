@@ -1,0 +1,18 @@
+﻿# Defines each selectable setting and describes its trade-off in the UI.
+@(
+    @{ Id='game'; Label='Enable Game Mode'; Detail='Prioritizes games. Results vary by game.'; Kind='Registry'; Path='HKCU:\Software\Microsoft\GameBar'; Name='AutoGameModeEnabled'; Type='DWord'; Value=1 }
+    @{ Id='gamedvr'; Label='Disable Game DVR'; Detail='Turns off Windows game recording and clips. Game Mode stays available.'; Kind='Registry'; Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR'; Name='AllowGameDVR'; Type='DWord'; Value=0 }
+    @{ Id='onedrive'; Label='Disable OneDrive'; Detail='Blocks OneDrive file sync and integration. Close open OneDrive files first.'; Kind='Registry'; Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\OneDrive'; Name='DisableFileSyncNGSC'; Type='DWord'; Value=1 }
+    @{ Id='animations'; Label='Disable Windows animations'; Detail='Reduces Windows and app transitions that honor the system animation setting.'; Kind='Animations' }
+    @{ Id='explorer'; Label='Disable Explorer folder discovery'; Detail='Skips folder-type detection. Reopen Explorer after applying.'; Kind='Registry'; Path='HKCU:\Software\Classes\Local Settings\Software\Microsoft\Windows\Shell\Bags\AllFolders\Shell'; Name='FolderType'; Type='String'; Value='NotSpecified' }
+    @{ Id='power'; Label='Enable Ultimate Performance'; Detail='Optional desktop power plan. May increase power use.'; Kind='Power' }
+    @{ Id='services'; Label='Set selected services to Manual'; Detail='Changes downloaded maps and retail demo services to on-demand startup.'; Kind='Services'; Names=@('MapsBroker','RetailDemo'); Start='Manual' }
+    @{ Id='search'; Label='Disable Windows Search indexing'; Detail='Reduces indexing disk activity. File searches may become slower.'; Kind='Services'; Names=@('WSearch'); Start='Disabled' }
+    @{ Id='widgets'; Label='Disable Widgets'; Detail='Uses Windows policy to turn off Widgets on supported editions.'; Kind='Registry'; Path='HKLM:\SOFTWARE\Policies\Microsoft\Dsh'; Name='AllowNewsAndInterests'; Type='DWord'; Value=0 }
+    @{ Id='background'; Label='Restrict background Store apps'; Detail='May delay notifications. Windows edition and app support vary.'; Kind='Registry'; Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\AppPrivacy'; Name='LetAppsRunInBackground'; Type='DWord'; Value=2 }
+    @{ Id='mpo'; Label='Disable MPO for compatibility'; Detail='Try for display flicker or stutter. Restart after applying or undoing.'; Kind='Registry'; Path='HKLM:\SOFTWARE\Microsoft\Windows\Dwm'; Name='OverlayTestMode'; Type='DWord'; Value=5 }
+    @{ Id='split'; Label='Disable service host splitting'; Detail='Advanced low-memory tweak. May affect Xbox services. Restart required.'; Kind='Registry'; Path='HKLM:\SYSTEM\CurrentControlSet\Control'; Name='SvcHostSplitThresholdInKB'; Type='DWord'; Value=16777216 }
+    @{ Id='teredo'; Label='Disable Teredo'; Detail='Advanced network troubleshooting. May affect Xbox multiplayer. Restart required.'; Kind='Registry'; Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\TCPIP\v6Transition'; Name='Teredo_State'; Type='String'; Value='Disabled' }
+    @{ Id='ipv4'; Label='Prefer IPv4 over IPv6'; Detail='Advanced network troubleshooting. Restart required.'; Kind='Registry'; Path='HKLM:\SYSTEM\CurrentControlSet\Services\Tcpip6\Parameters'; Name='DisabledComponents'; Type='DWord'; Value=32 }
+    @{ Id='updates'; Label='Exclude drivers from Windows Update'; Detail='Applies to all driver types. Update graphics drivers using vendor installers.'; Kind='Registry'; Path='HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate'; Name='ExcludeWUDriversInQualityUpdate'; Type='DWord'; Value=1 }
+)
